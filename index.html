@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তন্নীর পৈদা দিবস!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #00ffcc;
+            --text: #ffffff;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow: hidden; background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Animated Background */
+        #bg-canvas {
+            position: absolute; width: 100%; height: 100%;
+            z-index: -1; background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .container {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; perspective: 1500px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+            text-align: center; display: none;
+            width: 85%; max-width: 450px;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            transform-style: preserve-3d;
+            animation: slideIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .active { display: block; }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: rotateX(-90deg) scale(0.8); }
+            100% { opacity: 1; transform: rotateX(0deg) scale(1); }
+        }
+
+        h1 { font-size: 2.2rem; color: var(--accent); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        p { font-size: 1.2rem; line-height: 1.6; color: #ccc; }
+
+        .btn {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 30px; border-radius: 5px;
+            font-size: 1.1rem; cursor: pointer;
+            margin-top: 25px; transition: 0.3s ease;
+            font-weight: bold; text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .dua-box {
+            background: rgba(0, 255, 204, 0.05);
+            padding: 20px; border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            text-align: left; margin-top: 20px;
+        }
+
+        .funny-tag { color: #ff0055; font-weight: bold; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="bg-canvas"></div>
+
+<div class="container">
+    <div class="step-card active" id="step1">
+        <h1>ঐ তন্নী! 📢</h1>
+        <p>শুনেছি আজকে নাকি তোর <span class="funny-tag">"পৈদা দিবস"</span>? মানে আজকে তুই এই ধরাধামে ল্যান্ড করে আমাদের শান্তি নষ্ট করতে আসছিস?</p>
+        <p>উইশ করতে ভুলে গেছি বলে বেশি ভাব নিস না, কাজটা অনেক কষ্টের ছিল!</p>
+        <button class="btn" onclick="nextStep(2)">কিসের কাজ? দেখা...</button>
+    </div>
+
+    <div class="step-card" id="step2">
+        <h1>বেশি চিল করিস না! 😑</h1>
+        <p>আজকে তোর জন্মদিন বলে কি ভাবছিস সাত খুন মাফ? মোটেও না!</p>
+        <p>উইশ করছি এটাই অনেক, এখন বাকি কাজগুলো তাড়াতাড়ি শেষ কর। নেক্সট পেজে আয়!</p>
+        <button class="btn" onclick="nextStep(3)">কি কাজ? চল...</button>
+    </div>
+
+    <div class="step-card" id="step3">
+        <h1>ট্রিট এর লিস্ট দে! 🍕</h1>
+        <p>পৈদা হওয়া তো শেষ, এখন খাওয়া-দাওয়ার খবর কি? পকেটের অবস্থা কেমন তোর?</p>
+        <p>তাড়াতাড়ি ভালো কোনো রেস্টুরেন্ট ঠিক কর, নাহলে কিন্তু খবর আছে! ট্রিট ছাড়া কোনো কথা নেই।</p>
+        <button class="btn" onclick="nextStep(4)">আচ্ছা দিচ্ছি, আগে আগা!</button>
+    </div>
+
+    <div class="step-card" id="step4">
+        <h1>দোয়ার সেকশন 🤲</h1>
+        <div class="dua-box">
+            <p><strong>ইয়া আল্লাহ,</strong> তন্নীকে নেক হায়াত দাও। ওর মাথার বুদ্ধিশুদ্ধি একটু বাড়িয়ে দাও যাতে আমাদের মতো ভালো বন্ধুদের ঠিকমতো ট্রিট দিতে পারে।</p>
+            <p>ওর পকেট সবসময় বিরিয়ানি আর বার্গারের টাকায় ভর্তি রাখো। আমিন!</p>
+        </div>
+        <p>শুভ পৈদা দিবস তন্নী! ভালো থাকিস।</p>
+        <button class="btn" onclick="finalCelebrate()">উৎসব শেষ কর! 🎉</button>
+    </div>
+</div>
+
+<script>
+    function nextStep(step) {
+        document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        
+        // Instant confetti burst
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#00ffcc', '#ffffff', '#ff0055']
+        });
+    }
+
+    function finalCelebrate() {
+        var end = Date.now() + (10 * 1000);
+
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#00ffcc', '#ff0055']
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#00ffcc', '#ff0055']
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
+        
+        alert("Happy Poida Dibosh, Tonni! 🎂 ট্রিট রেডি রাখিস!");
+    }
+</script>
+
+</body>
+</html>
